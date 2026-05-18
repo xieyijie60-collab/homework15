@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Programming Exercise</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+        }
+        pre {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>1. 原物件的所有屬性 (Properties)</h2>
+    <div id="properties-list"></div>
+
+    <h2>2. 刪除 age 屬性後的新物件</h2>
+    <pre id="object-output"></pre>
+</div>
+
+<script>
+    // 題目給定的原始物件
+    var Person = {
+        firstName : "Tony",
+        lastName : "Lee",
+        age : 50,
+        eyeColor : "Blue"
+    };
+
+    // 1. 獲取並列出所有屬性名稱
+    // 使用 Object.keys() 可以直接取得物件所有屬性名組成的陣列
+    var keys = Object.keys(Person);
+    
+    // 將屬性名稱用逗號隔開並顯示在網頁上
+    document.getElementById("properties-list").innerHTML = "<p><strong>屬性清單：</strong>" + keys.join(", ") + "</p>";
+
+    // 2. 刪除 age 屬性
+    delete Person.age;
+
+    // 3. 將刪除後的物件轉為漂亮格式的 JSON 字串並印在網頁上
+    // JSON.stringify(obj, null, 2) 可以將物件格式化輸出（縮排 2 格）
+    document.getElementById("object-output").textContent = JSON.stringify(Person, null, 2);
+</script>
+
+</body>
+</html>
